@@ -1,0 +1,156 @@
+import {
+  Bolt,
+  Brush,
+  Hammer,
+  Home,
+  PaintBucket,
+  Pipette,
+  Plug,
+  ShieldCheck,
+  Wrench,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+export type Category = {
+  id: string;
+  name: string;
+  description: string;
+  icon: LucideIcon;
+};
+
+export type Product = {
+  id: number;
+  name: string;
+  categoryId: string;
+  price: string;
+  unit: string;
+  image: string;
+  badge?: string;
+};
+
+export const whatsappNumber = "6281234567890";
+
+export const categories: Category[] = [
+  {
+    id: "cat",
+    name: "Cat & Finishing",
+    description: "Cat tembok, cat kayu, kuas, roller, thinner, dan perlengkapan finishing.",
+    icon: PaintBucket,
+  },
+  {
+    id: "listrik",
+    name: "Alat Listrik",
+    description: "Kabel, stop kontak, lampu, MCB, saklar, dan kebutuhan instalasi.",
+    icon: Plug,
+  },
+  {
+    id: "pipa",
+    name: "Pipa & Plumbing",
+    description: "Pipa PVC, sambungan, lem pipa, keran, selang, dan perlengkapan air.",
+    icon: Pipette,
+  },
+  {
+    id: "bangunan",
+    name: "Bahan Bangunan",
+    description: "Semen, pasir, bata ringan, besi, papan, dan material konstruksi.",
+    icon: Home,
+  },
+  {
+    id: "hardware",
+    name: "Hardware",
+    description: "Sekrup, engsel, kunci, paku, baut, mur, dan aksesoris bangunan.",
+    icon: Wrench,
+  },
+  {
+    id: "perkakas",
+    name: "Perkakas",
+    description: "Palu, obeng, tang, meteran, bor, gerinda, dan alat kerja harian.",
+    icon: Hammer,
+  },
+];
+
+export const featuredProducts: Product[] = [
+  {
+    id: 1,
+    name: "Cat Tembok Interior 5 Kg",
+    categoryId: "cat",
+    price: "Mulai Rp85.000",
+    unit: "pail",
+    image: "/images/product-paint.svg",
+    badge: "Favorit",
+  },
+  {
+    id: 2,
+    name: "Pipa PVC AW 1/2 Inch",
+    categoryId: "pipa",
+    price: "Mulai Rp23.000",
+    unit: "batang",
+    image: "/images/product-pipe.svg",
+  },
+  {
+    id: 3,
+    name: "Kabel NYA 1.5 mm",
+    categoryId: "listrik",
+    price: "Hubungi toko",
+    unit: "roll",
+    image: "/images/product-cable.svg",
+  },
+  {
+    id: 4,
+    name: "Semen Portland 40 Kg",
+    categoryId: "bangunan",
+    price: "Harga harian",
+    unit: "sak",
+    image: "/images/product-cement.svg",
+    badge: "Stok Cepat",
+  },
+  {
+    id: 5,
+    name: "Set Obeng Kombinasi",
+    categoryId: "perkakas",
+    price: "Mulai Rp45.000",
+    unit: "set",
+    image: "/images/product-tools.svg",
+  },
+  {
+    id: 6,
+    name: "Engsel Pintu Stainless",
+    categoryId: "hardware",
+    price: "Mulai Rp18.000",
+    unit: "pasang",
+    image: "/images/product-hardware.svg",
+  },
+];
+
+export const storeHighlights = [
+  {
+    title: "Kebutuhan Lengkap",
+    description: "Dari bahan bangunan utama sampai perlengkapan kecil tersedia untuk proyek rumah dan renovasi.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Harga Bersaing",
+    description: "Pilihan produk ekonomis sampai premium dengan rekomendasi sesuai kebutuhan.",
+    icon: Bolt,
+  },
+  {
+    title: "Bisa Konsultasi",
+    description: "Tim toko membantu mencarikan ukuran, tipe, dan jumlah barang yang tepat.",
+    icon: Brush,
+  },
+];
+
+export const galleryImages = [
+  {
+    src: "/images/gallery-storefront.svg",
+    alt: "Tampak depan toko TB Maju Bersama",
+  },
+  {
+    src: "/images/gallery-shelves.svg",
+    alt: "Rak produk bahan bangunan",
+  },
+  {
+    src: "/images/gallery-tools.svg",
+    alt: "Area perlengkapan perkakas dan hardware",
+  },
+];

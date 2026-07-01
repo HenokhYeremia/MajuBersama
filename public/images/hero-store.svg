@@ -1,0 +1,17 @@
+<svg width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1000" fill="#123d2f"/>
+  <rect y="590" width="1600" height="410" fill="#1e6b4f"/>
+  <rect x="690" y="210" width="640" height="520" rx="10" fill="#f7f8f2"/>
+  <rect x="735" y="275" width="550" height="90" fill="#f5c400"/>
+  <text x="770" y="335" font-family="Arial, sans-serif" font-size="44" font-weight="800" fill="#111111">TB MAJU BERSAMA</text>
+  <rect x="760" y="415" width="160" height="315" fill="#123d2f"/>
+  <rect x="970" y="415" width="250" height="150" fill="#dfe7db"/>
+  <rect x="1010" y="595" width="180" height="55" fill="#f5c400"/>
+  <rect x="160" y="650" width="220" height="120" rx="8" fill="#f5c400"/>
+  <rect x="205" y="570" width="130" height="80" rx="6" fill="#f7f8f2"/>
+  <rect x="430" y="610" width="170" height="160" rx="8" fill="#dfe7db"/>
+  <rect x="470" y="540" width="90" height="70" rx="5" fill="#f5c400"/>
+  <circle cx="250" cy="790" r="34" fill="#111111"/>
+  <circle cx="520" cy="790" r="34" fill="#111111"/>
+  <path d="M0 820C239 760 456 806 661 835C894 868 1126 837 1600 780V1000H0V820Z" fill="#111111" opacity=".25"/>
+</svg>
