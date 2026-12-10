@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { getTestimonials } from "../services/testimonialService";
 import type { DbTestimonial } from "../types/catalog";
 
-export function useTestimonials() {
+export function useTestimonials(includeHidden = false) {
   const [items, setItems] = useState<DbTestimonial[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -11,7 +11,7 @@ export function useTestimonials() {
     setLoading(true);
     setError(null);
 
-    const response = await getTestimonials();
+    const response = await getTestimonials(includeHidden);
 
     if (response.error) {
       setError(response.error.message);
@@ -21,7 +21,7 @@ export function useTestimonials() {
 
     setItems(response.data ?? []);
     setLoading(false);
-  }, []);
+  }, [includeHidden]);
 
   useEffect(() => {
     void refresh();

@@ -52,3 +52,17 @@ create index if not exists products_category_id_idx on products(category_id);
 create index if not exists products_created_at_idx on products(created_at desc);
 create index if not exists gallery_created_at_idx on project_gallery(created_at desc);
 create index if not exists testimonials_created_at_idx on testimonials(created_at desc);
+
+create table if not exists store_profile (
+  id boolean primary key default true check (id),
+  store_name text not null default 'TB Maju Bersama',
+  tagline text not null default 'Toko Bahan Bangunan Lokal',
+  whatsapp_number text not null default '6281364799131',
+  address text not null default 'Jl. Sultan Ageng Tirtayasa, Kecomberan, Kec. Talun, Kabupaten Cirebon, Jawa Barat 45171',
+  google_maps_url text not null default 'https://maps.app.goo.gl/HeJ6gnPbFX4jAovn9',
+  operating_hours text not null default 'Senin-Sabtu, 08.00-17.00 WIB',
+  updated_at timestamptz not null default now()
+);
+
+insert into store_profile (id) values (true) on conflict (id) do nothing;
+alter table testimonials add column if not exists is_visible boolean not null default true;

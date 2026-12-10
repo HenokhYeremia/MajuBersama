@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
-type Resource = "categories" | "products" | "gallery" | "testimonials" | "brands";
+type Resource = "categories" | "products" | "gallery" | "testimonials" | "brands" | "store-profile";
 
 const sessionCookie = "tb_admin_session";
 const sessionLifetimeSeconds = 60 * 60 * 8;
@@ -21,12 +21,18 @@ export default async function handler(request: VercelRequest, response: VercelRe
     if (!isResource(resource)) {
       return fail(response, 404, "Endpoint tidak ditemukan.");
     }
+    if (resource === "store-profile" && request.method !== "GET" && request.method !== "PUT") {
+      response.setHeader("Allow", "GET, PUT");
+      return fail(response, 405, "Metode tidak diizinkan.");
+    }
 
     const sql = neon(process.env.DATABASE_URL);
 
     if (request.method === "GET") {
-      const data = await readResource(sql, resource);
-      response.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+      const includeHidden = resource === "testimonials" && first(request.query.all) === "1";
+      if (includeHidden && !readSession(request)) return fail(response, 401, "Sesi admin tidak valid atau sudah berakhir.");
+      const data = await readResource(sql, resource, includeHidden);
+      response.setHeader("Cache-Control", resource === "store-profile" || includeHidden ? "no-store" : "public, s-maxage=60, stale-while-revalidate=300");
       return response.status(200).json({ data });
     }
 
@@ -44,6 +50,14 @@ export default async function handler(request: VercelRequest, response: VercelRe
     }
 
     const body = asObject(request.body);
+    if (resource === "store-profile" && request.method === "PUT") {
+      const values = asObject(body.values ?? body);
+      const whatsapp = requiredString(values.whatsapp_number, "Nomor WhatsApp");
+      if (!/^628[0-9]{7,13}$/.test(whatsapp)) throw new Error("Nomor WhatsApp harus menggunakan format 628xxxxxxxxxx.");
+      const row = firstRow(await sql`update store_profile set store_name = ${requiredString(values.store_name, "Nama toko")}, tagline = ${requiredString(values.tagline, "Tagline")}, whatsapp_number = ${whatsapp}, address = ${requiredString(values.address, "Alamat")}, google_maps_url = ${requiredString(values.google_maps_url, "Link Google Maps")}, operating_hours = ${requiredString(values.operating_hours, "Jam operasional")}, updated_at = now() where id = true returning *`);
+      response.setHeader("Cache-Control", "no-store");
+      return response.status(200).json({ data: row });
+    }
     if (request.method === "POST") {
       const data = await createResource(sql, resource, asObject(body.values ?? body));
       return response.status(201).json({ data });
@@ -51,7 +65,11 @@ export default async function handler(request: VercelRequest, response: VercelRe
 
     const id = requiredString(body.id, "ID");
     if (request.method === "PUT") {
-      const data = await updateResource(sql, resource, id, asObject(body.values));
+      if (resource === "store-profile") return fail(response, 400, "Profil toko tidak menggunakan ID.");
+      const values = asObject(body.values);
+      const data = resource === "testimonials" && typeof values.is_visible === "boolean" && Object.keys(values).length === 1
+        ? firstRow(await sql`update testimonials set is_visible = ${values.is_visible} where id = ${id} returning *`)
+        : await updateResource(sql, resource, id, values);
       return response.status(200).json({ data });
     }
 
@@ -107,7 +125,7 @@ async function handleAuth(request: VercelRequest, response: VercelResponse) {
 
 type Sql = NeonQueryFunction<false, false>;
 
-async function readResource(sql: Sql, resource: Resource) {
+async function readResource(sql: Sql, resource: Resource, includeHidden = false) {
   switch (resource) {
     case "categories":
       return sql`select * from categories order by name asc`;
@@ -116,9 +134,13 @@ async function readResource(sql: Sql, resource: Resource) {
     case "gallery":
       return sql`select * from project_gallery order by created_at desc`;
     case "testimonials":
-      return sql`select * from testimonials order by created_at desc`;
+      return includeHidden
+        ? sql`select * from testimonials order by created_at desc`
+        : sql`select * from testimonials where is_visible = true order by created_at desc`;
     case "brands":
       return sql`select * from brands order by brand_name asc`;
+    case "store-profile":
+      return sql`select * from store_profile where id = true limit 1`;
   }
 }
 
@@ -143,6 +165,7 @@ async function createResource(sql: Sql, resource: Resource, values: Record<strin
       const rating = ratingValue(values.rating);
       return firstRow(await sql`insert into testimonials (customer_name, role, comment, rating, photo_url) values (${customerName}, ${optionalString(values.role)}, ${comment}, ${rating}, ${optionalString(values.photo_url)}) returning *`);
     }
+    case "store-profile": throw new Error("Profil toko hanya dapat diperbarui.");
     case "brands": {
       const brandName = requiredString(values.brand_name, "Nama brand");
       return firstRow(await sql`insert into brands (brand_name, description, logo_url, website_url) values (${brandName}, ${optionalString(values.description)}, ${optionalString(values.logo_url)}, ${optionalString(values.website_url)}) returning *`);
@@ -279,7 +302,7 @@ function firstRow(rows: unknown) {
 }
 
 function isResource(value: string | undefined): value is Resource {
-  return ["categories", "products", "gallery", "testimonials", "brands"].includes(value ?? "");
+  return ["categories", "products", "gallery", "testimonials", "brands", "store-profile"].includes(value ?? "");
 }
 
 function fail(response: VercelResponse, status: number, message: string) {

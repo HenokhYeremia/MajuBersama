@@ -1,5 +1,6 @@
 import {
   CheckCircle2,
+  Clock,
   ExternalLink,
   Instagram,
   MapPin,
@@ -13,20 +14,18 @@ import { Header } from "../components/Header";
 import { ProductCatalog } from "../components/ProductCatalog";
 import { Section } from "../components/Section";
 import { TestimonialGrid } from "../components/TestimonialGrid";
+import { useStoreProfile } from "../hooks/useStoreProfile";
 import {
   categories,
-  googleMapsUrl,
   instagramHandle,
   instagramUrl,
   storeHighlights,
-  storeAddress,
-  whatsappDisplay,
-  whatsappNumber,
 } from "../data/catalog";
 
-const whatsappLink = `https://wa.me/${whatsappNumber}?text=Halo%20TB%20Maju%20Bersama%2C%20saya%20ingin%20bertanya%20produk.`;
-
 export function PublicWebsite() {
+  const profile = useStoreProfile();
+  const whatsappLink = `https://wa.me/${profile.whatsapp_number}?text=${encodeURIComponent(`Halo ${profile.store_name}, saya ingin bertanya produk.`)}`;
+  const whatsappDisplay = profile.whatsapp_number.replace(/^62/, "0");
   return (
     <div className="min-h-screen bg-white text-brand-ink">
       <Header />
@@ -45,10 +44,10 @@ export function PublicWebsite() {
           <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-7xl items-center px-4 py-16 sm:px-6 lg:px-8">
             <div className="max-w-3xl text-white">
               <p className="mb-4 inline-flex rounded bg-brand-yellow px-3 py-1 text-sm font-black uppercase tracking-[0.12em] text-brand-ink">
-                Toko Bahan Bangunan Lokal
+                {profile.tagline}
               </p>
               <h1 className="text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
-                TB Maju Bersama
+                {profile.store_name}
               </h1>
               <p className="mt-5 max-w-2xl text-lg leading-8 text-white/90 sm:text-xl">
                 Pilihan material bangunan, alat listrik, cat, pipa, hardware, dan
@@ -68,7 +67,7 @@ export function PublicWebsite() {
                   Lihat Produk
                 </CtaButton>
                 <CtaButton
-                  href={googleMapsUrl}
+                  href={profile.google_maps_url}
                   target="_blank"
                   rel="noreferrer"
                   variant="secondary"
@@ -261,7 +260,7 @@ export function PublicWebsite() {
                   <div>
                     <h3 className="font-black text-brand-ink">Alamat Toko</h3>
                     <p className="mt-1 leading-7 text-neutral-700">
-                      {storeAddress}
+                      {profile.address}
                     </p>
                   </div>
                 </div>
@@ -270,6 +269,13 @@ export function PublicWebsite() {
                   <div>
                     <h3 className="font-black text-brand-ink">WhatsApp</h3>
                     <p className="mt-1 leading-7 text-neutral-700">{whatsappDisplay}</p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <Clock className="mt-1 text-brand-leaf" size={22} aria-hidden="true" />
+                  <div>
+                    <h3 className="font-black text-brand-ink">Jam Operasional</h3>
+                    <p className="mt-1 leading-7 text-neutral-700">{profile.operating_hours}</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
@@ -304,8 +310,8 @@ export function PublicWebsite() {
             </div>
             <div className="min-h-[360px] overflow-hidden rounded-md border border-neutral-200 bg-white shadow-sm">
               <iframe
-                title="Lokasi TB Maju Bersama di Google Maps"
-                src={`https://www.google.com/maps?q=${encodeURIComponent(`TB Maju Bersama, ${storeAddress}`)}&output=embed`}
+                title={`Lokasi ${profile.store_name} di Google Maps`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(`${profile.store_name}, ${profile.address}`)}&output=embed`}
                 className="h-full min-h-[360px] w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -314,7 +320,7 @@ export function PublicWebsite() {
             </div>
           </div>
           <a
-            href={googleMapsUrl}
+            href={profile.google_maps_url}
             target="_blank"
             rel="noreferrer"
             className="mt-4 inline-flex items-center gap-2 text-sm font-black text-brand-green hover:text-brand-leaf"
@@ -337,10 +343,10 @@ export function PublicWebsite() {
                 height="40"
                 loading="lazy"
               />
-              <p className="text-lg font-black text-brand-yellow">TB Maju Bersama</p>
+              <p className="text-lg font-black text-brand-yellow">{profile.store_name}</p>
             </div>
             <p className="mt-2 text-sm text-white/70">
-              Profil toko, katalog produk, dan kontak WhatsApp untuk pelanggan lokal.
+              {profile.tagline}. Katalog produk dan kontak WhatsApp untuk pelanggan lokal.
             </p>
           </div>
           <div className="flex flex-wrap gap-4 text-sm font-bold text-white/75">

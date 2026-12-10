@@ -4,6 +4,7 @@ import { InquiryModal } from "./InquiryModal";
 import { LoadingSkeleton } from "./LoadingSkeleton";
 import { useCatalog } from "../hooks/useCatalog";
 import { buildInquiryMessage, buildWhatsappUrl, useInquiry } from "../hooks/useInquiry";
+import { useStoreProfile } from "../hooks/useStoreProfile";
 import { formatRupiah } from "../services/catalogService";
 
 export function ProductCatalog() {
@@ -12,6 +13,7 @@ export function ProductCatalog() {
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
   const { categories, products: catalogProducts, loading, error } = useCatalog();
   const inquiry = useInquiry();
+  const profile = useStoreProfile();
 
   const products = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -88,7 +90,9 @@ export function ProductCatalog() {
           const category = categories.find((item) => item.id === product.category_id);
           const isSelected = inquiry.hasItem(product.id);
           const singleProductWhatsappUrl = buildWhatsappUrl(
-            buildInquiryMessage([{ id: product.id, name: product.name }]),
+            buildInquiryMessage([{ id: product.id, name: product.name }], profile.store_name),
+            profile.whatsapp_number,
+            profile.store_name,
           );
 
           return (

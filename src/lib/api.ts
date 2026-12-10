@@ -10,7 +10,8 @@ export async function apiRequest<T>(
   try {
     const [resourceName, query = ""] = resource.split("&", 2);
     const suffix = query ? `&${query}` : "";
-    const response = await fetch(`/api?resource=${encodeURIComponent(resourceName)}${suffix}`, {
+    const endpoint = resourceName === "upload" ? "/api/upload" : `/api?resource=${encodeURIComponent(resourceName)}${suffix}`;
+    const response = await fetch(endpoint, {
       method: options.method ?? "GET",
       credentials: "same-origin",
       headers: options.body ? { "Content-Type": "application/json" } : undefined,

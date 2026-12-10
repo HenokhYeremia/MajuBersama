@@ -18,6 +18,6 @@ if (apply) {
 }
 
 const rows = await sql.query(
-  "select table_name, count(*)::int as column_count from information_schema.columns where table_schema = 'public' and table_name in ('categories', 'products', 'project_gallery', 'testimonials', 'brands') group by table_name order by table_name",
+  "select table_name, count(*)::int as column_count from information_schema.columns where table_schema = 'public' and table_name in ('categories', 'products', 'project_gallery', 'testimonials', 'brands', 'store_profile') group by table_name order by table_name",
 );
 console.log(JSON.stringify(rows));

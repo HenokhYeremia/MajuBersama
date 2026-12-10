@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { whatsappNumber } from "../data/catalog";
+import { useStoreProfile } from "./useStoreProfile";
 
 export type InquiryItem = {
   id: string;
@@ -9,6 +9,7 @@ export type InquiryItem = {
 const storageKey = "tb-maju-bersama-inquiry-items";
 
 export function useInquiry() {
+  const profile = useStoreProfile();
   const [items, setItems] = useState<InquiryItem[]>(() => {
     if (typeof window === "undefined") {
       return [];
@@ -28,8 +29,8 @@ export function useInquiry() {
 
   const message = useMemo(() => buildInquiryMessage(items), [items]);
   const whatsappUrl = useMemo(
-    () => buildWhatsappUrl(message),
-    [message],
+    () => buildWhatsappUrl(message, profile.whatsapp_number, profile.store_name),
+    [message, profile.whatsapp_number, profile.store_name],
   );
 
   function addItem(item: InquiryItem) {
@@ -65,12 +66,12 @@ export function useInquiry() {
   };
 }
 
-export function buildInquiryMessage(items: InquiryItem[]) {
+export function buildInquiryMessage(items: InquiryItem[], storeName = "TB Maju Bersama") {
   const productLines = items
     .map((item, index) => `${index + 1}. ${item.name}`)
     .join("\n");
 
-  return `Halo TB Maju Bersama,
+  return `Halo ${storeName},
 
 Saya ingin menanyakan produk:
 ${productLines}
@@ -79,6 +80,6 @@ Mohon info stok dan harga.
 Terima kasih.`;
 }
 
-export function buildWhatsappUrl(message: string) {
-  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+export function buildWhatsappUrl(message: string, whatsappNumber = "6281364799131", storeName = "TB Maju Bersama") {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message.replace("TB Maju Bersama", storeName))}`;
 }

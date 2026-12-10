@@ -62,6 +62,7 @@ export type DbTestimonial = {
   comment: string;
   rating: number;
   photo_url: string | null;
+  is_visible: boolean;
   created_at: string;
 };
 

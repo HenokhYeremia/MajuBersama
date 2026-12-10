@@ -1,7 +1,7 @@
 import { Menu, MessageCircle, X } from "lucide-react";
 import { useState } from "react";
 import { CtaButton } from "./CtaButton";
-import { whatsappNumber } from "../data/catalog";
+import { useStoreProfile } from "../hooks/useStoreProfile";
 
 const navItems = [
   ["Tentang", "/#tentang"],
@@ -15,12 +15,13 @@ const navItems = [
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const whatsappHref = `https://wa.me/${whatsappNumber}?text=Halo%20TB%20Maju%20Bersama%2C%20saya%20ingin%20bertanya%20produk.`;
+  const profile = useStoreProfile();
+  const whatsappHref = `https://wa.me/${profile.whatsapp_number}?text=${encodeURIComponent(`Halo ${profile.store_name}, saya ingin bertanya produk.`)}`;
 
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex min-h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <a href="/" className="flex items-center gap-3" aria-label="TB Maju Bersama">
+        <a href="/" className="flex items-center gap-3" aria-label={profile.store_name}>
           <img
             src="/images/tb-maju-bersama-instagram.jpg"
             alt="Logo TB Maju Bersama"
@@ -30,7 +31,7 @@ export function Header() {
           />
           <span className="leading-tight">
             <span className="block text-sm font-black text-brand-ink sm:text-base">
-              Maju Bersama
+              {profile.store_name.replace(/^TB\s*/i, "")}
             </span>
             <span className="block text-xs font-semibold text-neutral-600">
               Bahan Bangunan
