@@ -7,6 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
+      selfDestroying: true,
       includeAssets: [
         "favicon.svg",
         "robots.txt",
@@ -15,42 +16,6 @@ export default defineConfig({
         "icons/maskable-icon.png",
         "offline.html",
       ],
-      workbox: {
-        navigateFallback: "/offline.html",
-        navigateFallbackDenylist: [/^\/admin/, /^\/admin\/login/],
-        globPatterns: ["**/*.{js,css,html,svg,png,ico,txt,xml}"],
-        runtimeCaching: [
-          {
-            urlPattern: ({ request }) => request.destination === "image",
-            handler: "CacheFirst",
-            options: {
-              cacheName: "tb-maju-images",
-              expiration: {
-                maxEntries: 80,
-                maxAgeSeconds: 60 * 60 * 24 * 30,
-              },
-            },
-          },
-          {
-            urlPattern: ({ url }) => String(url).startsWith("https://fonts.googleapis.com"),
-            handler: "StaleWhileRevalidate",
-            options: {
-              cacheName: "tb-maju-google-fonts-stylesheets",
-            },
-          },
-          {
-            urlPattern: ({ url }) => String(url).startsWith("https://fonts.gstatic.com"),
-            handler: "CacheFirst",
-            options: {
-              cacheName: "tb-maju-google-fonts-webfonts",
-              expiration: {
-                maxEntries: 20,
-                maxAgeSeconds: 60 * 60 * 24 * 365,
-              },
-            },
-          },
-        ],
-      },
       manifest: {
         name: "TB Maju Bersama",
         short_name: "TB Maju",

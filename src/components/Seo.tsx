@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { googleMapsUrl, instagramUrl, storeAddress } from "../data/catalog";
 
 type SeoProps = {
   title: string;
@@ -19,17 +20,20 @@ export const localBusinessSchema = {
   "@type": "HardwareStore",
   name: "TB Maju Bersama",
   description:
-    "Toko bahan bangunan dan perlengkapan rumah untuk cat, pipa, alat listrik, hardware, dan kebutuhan konstruksi.",
+    "Toko bahan bangunan di Kecomberan, Talun, Kabupaten Cirebon untuk cat, pipa, alat listrik, hardware, dan kebutuhan konstruksi.",
+  image: `${siteUrl}/images/tb-maju-bersama-instagram.jpg`,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Jl. Contoh Raya No. 123",
-    addressLocality: "Kota Contoh",
-    addressRegion: "Indonesia",
+    streetAddress: "Jl. Sultan Ageng Tirtayasa, Kecomberan",
+    addressLocality: "Talun, Kabupaten Cirebon",
+    addressRegion: "Jawa Barat",
+    postalCode: "45171",
     addressCountry: "ID",
   },
-  telephone: "+62 812-3456-7890",
-  openingHours: "Mo-Sa 08:00-17:00",
-  hasMap: "https://maps.google.com/?q=TB%20Maju%20Bersama",
+  telephone: "+62 813-6479-9131",
+  hasMap: googleMapsUrl,
+  sameAs: [instagramUrl],
+  areaServed: storeAddress,
   url: siteUrl,
 };
 

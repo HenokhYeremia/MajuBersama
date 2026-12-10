@@ -28,7 +28,13 @@ export type Product = {
   badge?: string;
 };
 
-export const whatsappNumber = "6281234567890";
+export const whatsappNumber = "6281364799131";
+export const whatsappDisplay = "0813-6479-9131";
+export const instagramUrl = "https://www.instagram.com/tbmajubersama1/";
+export const instagramHandle = "@tbmajubersama1";
+export const googleMapsUrl = "https://maps.app.goo.gl/HeJ6gnPbFX4jAovn9";
+export const storeAddress =
+  "Jl. Sultan Ageng Tirtayasa, Kecomberan, Kec. Talun, Kabupaten Cirebon, Jawa Barat 45171";
 
 export const categories: Category[] = [
   {
@@ -76,7 +82,7 @@ export const featuredProducts: Product[] = [
     categoryId: "cat",
     price: "Mulai Rp85.000",
     unit: "pail",
-    image: "/images/product-paint.svg",
+    image: "/images/product-paint-v2.jpg",
     badge: "Favorit",
   },
   {
@@ -85,7 +91,7 @@ export const featuredProducts: Product[] = [
     categoryId: "pipa",
     price: "Mulai Rp23.000",
     unit: "batang",
-    image: "/images/product-pipe.svg",
+    image: "/images/product-pipe-v2.jpg",
   },
   {
     id: 3,
@@ -93,7 +99,7 @@ export const featuredProducts: Product[] = [
     categoryId: "listrik",
     price: "Hubungi toko",
     unit: "roll",
-    image: "/images/product-cable.svg",
+    image: "/images/product-cable-v2.jpg",
   },
   {
     id: 4,
@@ -101,7 +107,7 @@ export const featuredProducts: Product[] = [
     categoryId: "bangunan",
     price: "Harga harian",
     unit: "sak",
-    image: "/images/product-cement.svg",
+    image: "/images/product-cement-v2.jpg",
     badge: "Stok Cepat",
   },
   {
@@ -110,7 +116,7 @@ export const featuredProducts: Product[] = [
     categoryId: "perkakas",
     price: "Mulai Rp45.000",
     unit: "set",
-    image: "/images/product-tools.svg",
+    image: "/images/product-tools-v2.jpg",
   },
   {
     id: 6,
@@ -118,7 +124,7 @@ export const featuredProducts: Product[] = [
     categoryId: "hardware",
     price: "Mulai Rp18.000",
     unit: "pasang",
-    image: "/images/product-hardware.svg",
+    image: "/images/product-hardware-v2.jpg",
   },
 ];
 

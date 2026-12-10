@@ -98,7 +98,10 @@ export function ProductCatalog() {
             >
               <div className="relative aspect-[4/3] bg-brand-mist">
                 <img
-                  src={product.image_url || "/images/product-cement.svg"}
+                  src={
+                    product.image_url ||
+                    getProductFallbackImage(product.name, category?.name)
+                  }
                   alt={product.name}
                   className="h-full w-full object-cover"
                   width="640"
@@ -193,4 +196,36 @@ export function ProductCatalog() {
       ) : null}
     </div>
   );
+}
+
+function getProductFallbackImage(name: string, category?: string) {
+  const product = `${name} ${category ?? ""}`.toLowerCase();
+
+  if (product.includes("kabel")) return "/images/product-cable-v2.jpg";
+  if (product.includes("pipa") || product.includes("plumbing")) {
+    return "/images/product-pipe-v2.jpg";
+  }
+  if (product.includes("cat") || product.includes("pelapis")) {
+    return "/images/product-paint-v2.jpg";
+  }
+  if (product.includes("semen") || product.includes("material")) {
+    return "/images/product-cement-v2.jpg";
+  }
+  if (
+    product.includes("saklar") ||
+    product.includes("stop kontak") ||
+    product.includes("listrik")
+  ) {
+    return "/images/product-electrical-v2.jpg";
+  }
+  if (
+    product.includes("engsel") ||
+    product.includes("baut") ||
+    product.includes("mur") ||
+    product.includes("hardware")
+  ) {
+    return "/images/product-hardware-v2.jpg";
+  }
+
+  return "/images/product-tools-v2.jpg";
 }

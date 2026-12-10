@@ -90,7 +90,7 @@ function App() {
       <>
         <Seo
           title="TB Maju Bersama | Toko Bahan Bangunan"
-          description="TB Maju Bersama adalah toko bahan bangunan dan perlengkapan rumah untuk cat, pipa, alat listrik, hardware, produk proyek, dan kebutuhan konstruksi."
+          description="TB Maju Bersama adalah toko bahan bangunan di Kecomberan, Talun, Kabupaten Cirebon. Tanyakan produk dan stok melalui WhatsApp 0813-6479-9131."
           path="/"
         />
         <PublicWebsite />

@@ -1,9 +1,10 @@
 import {
   CheckCircle2,
+  ExternalLink,
+  Instagram,
   MapPin,
   MessageCircle,
   Phone,
-  Truck,
 } from "lucide-react";
 import { BrandGrid } from "../components/BrandGrid";
 import { CtaButton } from "../components/CtaButton";
@@ -14,7 +15,12 @@ import { Section } from "../components/Section";
 import { TestimonialGrid } from "../components/TestimonialGrid";
 import {
   categories,
+  googleMapsUrl,
+  instagramHandle,
+  instagramUrl,
   storeHighlights,
+  storeAddress,
+  whatsappDisplay,
   whatsappNumber,
 } from "../data/catalog";
 
@@ -61,6 +67,16 @@ export function PublicWebsite() {
                 <CtaButton href="#produk" variant="secondary">
                   Lihat Produk
                 </CtaButton>
+                <CtaButton
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  variant="secondary"
+                  className="gap-2"
+                >
+                  <MapPin size={18} aria-hidden="true" />
+                  Petunjuk Lokasi
+                </CtaButton>
               </div>
               <div className="mt-10 grid gap-3 text-sm font-bold text-white/90 sm:grid-cols-3">
                 {["Material lengkap", "Harga bersaing", "Respon cepat"].map((item) => (
@@ -95,7 +111,7 @@ export function PublicWebsite() {
                 </div>
               ))}
             </div>
-            <div className="overflow-hidden rounded-md border border-neutral-200 shadow-soft">
+            <div className="relative overflow-hidden rounded-md border border-neutral-200 shadow-soft">
               <img
                 src="/images/about-store.svg"
                 alt="Rak barang dan pelayanan toko bahan bangunan"
@@ -105,6 +121,26 @@ export function PublicWebsite() {
                 loading="lazy"
                 decoding="async"
               />
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-md bg-white/95 p-3 shadow-lg backdrop-blur transition hover:bg-white"
+              >
+                <img
+                  src="/images/tb-maju-bersama-instagram.jpg"
+                  alt="Foto profil Instagram TB Maju Bersama"
+                  className="h-12 w-12 rounded-md object-cover"
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-black text-brand-ink">Instagram resmi</span>
+                  <span className="block truncate text-sm text-neutral-600">{instagramHandle}</span>
+                </span>
+                <Instagram className="text-brand-green" size={22} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </Section>
@@ -214,7 +250,7 @@ export function PublicWebsite() {
           id="kontak"
           eyebrow="Lokasi & Kontak"
           title="Datang ke toko atau pesan lewat WhatsApp."
-          description="Ganti alamat, nomor WhatsApp, jam operasional, dan iframe peta dengan data toko asli sebelum publikasi."
+          description="Temukan TB Maju Bersama di Kecomberan, Talun, Kabupaten Cirebon, atau hubungi toko untuk menanyakan produk dan stok."
           className="bg-brand-mist"
         >
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
@@ -225,7 +261,7 @@ export function PublicWebsite() {
                   <div>
                     <h3 className="font-black text-brand-ink">Alamat Toko</h3>
                     <p className="mt-1 leading-7 text-neutral-700">
-                      Jl. Contoh Raya No. 123, Indonesia
+                      {storeAddress}
                     </p>
                   </div>
                 </div>
@@ -233,15 +269,15 @@ export function PublicWebsite() {
                   <Phone className="mt-1 text-brand-leaf" size={22} aria-hidden="true" />
                   <div>
                     <h3 className="font-black text-brand-ink">WhatsApp</h3>
-                    <p className="mt-1 leading-7 text-neutral-700">+62 812-3456-7890</p>
+                    <p className="mt-1 leading-7 text-neutral-700">{whatsappDisplay}</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
-                  <Truck className="mt-1 text-brand-leaf" size={22} aria-hidden="true" />
+                  <Instagram className="mt-1 text-brand-leaf" size={22} aria-hidden="true" />
                   <div>
-                    <h3 className="font-black text-brand-ink">Jam Operasional</h3>
+                    <h3 className="font-black text-brand-ink">Instagram</h3>
                     <p className="mt-1 leading-7 text-neutral-700">
-                      Senin - Sabtu, 08.00 - 17.00 WIB
+                      {instagramHandle}
                     </p>
                   </div>
                 </div>
@@ -256,28 +292,53 @@ export function PublicWebsite() {
                 <MessageCircle size={19} aria-hidden="true" />
                 Hubungi WhatsApp
               </CtaButton>
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border-2 border-brand-green px-5 py-2.5 text-sm font-black text-brand-green transition hover:bg-brand-mist"
+              >
+                <Instagram size={19} aria-hidden="true" />
+                Lihat Instagram
+              </a>
             </div>
             <div className="min-h-[360px] overflow-hidden rounded-md border border-neutral-200 bg-white shadow-sm">
-              <div className="grid h-full min-h-[360px] place-items-center bg-[linear-gradient(45deg,#f7f8f2_25%,#ffffff_25%,#ffffff_50%,#f7f8f2_50%,#f7f8f2_75%,#ffffff_75%,#ffffff_100%)] bg-[length:32px_32px] p-6 text-center">
-                <div>
-                  <MapPin className="mx-auto text-brand-green" size={42} aria-hidden="true" />
-                  <p className="mt-4 text-lg font-black text-brand-ink">
-                    Google Maps Embed Placeholder
-                  </p>
-                  <p className="mt-2 max-w-md text-sm leading-6 text-neutral-700">
-                    Tempel kode iframe Google Maps asli di area ini saat alamat toko sudah final.
-                  </p>
-                </div>
-              </div>
+              <iframe
+                title="Lokasi TB Maju Bersama di Google Maps"
+                src={`https://www.google.com/maps?q=${encodeURIComponent(`TB Maju Bersama, ${storeAddress}`)}&output=embed`}
+                className="h-full min-h-[360px] w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </div>
+          <a
+            href={googleMapsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-black text-brand-green hover:text-brand-leaf"
+          >
+            Buka lokasi di Google Maps
+            <ExternalLink size={16} aria-hidden="true" />
+          </a>
         </Section>
       </main>
 
       <footer className="bg-brand-ink py-10 text-white">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <div>
-            <p className="text-lg font-black text-brand-yellow">TB Maju Bersama</p>
+            <div className="flex items-center gap-3">
+              <img
+                src="/images/tb-maju-bersama-instagram.jpg"
+                alt="Logo TB Maju Bersama"
+                className="h-10 w-10 rounded-md object-cover"
+                width="40"
+                height="40"
+                loading="lazy"
+              />
+              <p className="text-lg font-black text-brand-yellow">TB Maju Bersama</p>
+            </div>
             <p className="mt-2 text-sm text-white/70">
               Profil toko, katalog produk, dan kontak WhatsApp untuk pelanggan lokal.
             </p>
