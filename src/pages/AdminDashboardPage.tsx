@@ -1,4 +1,20 @@
-import { Edit, LogOut, Package, Plus, Trash2 } from "lucide-react";
+import {
+  Boxes,
+  Edit,
+  Images,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  MessageSquareQuote,
+  Package,
+  PanelRightOpen,
+  Plus,
+  ShieldCheck,
+  Store,
+  Tags,
+  Trash2,
+  X,
+} from "lucide-react";
 import type { FormEvent, ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { AdminBrandsSection } from "../components/AdminBrandsSection";
@@ -41,6 +57,15 @@ const emptyProduct: ProductFormValues = {
   show_price: true,
 };
 
+const adminNavigation = [
+  { id: "admin-overview", label: "Ringkasan", icon: LayoutDashboard },
+  { id: "admin-categories", label: "Kategori", icon: Tags },
+  { id: "admin-products", label: "Produk", icon: Boxes },
+  { id: "admin-gallery", label: "Galeri", icon: Images },
+  { id: "admin-testimonials", label: "Testimoni", icon: MessageSquareQuote },
+  { id: "admin-brands", label: "Brand", icon: ShieldCheck },
+] as const;
+
 export function AdminDashboardPage() {
   const { loading: authLoading, session, user } = useAuth();
   const { categories, products, loading, error, refresh } = useCatalog();
@@ -50,6 +75,23 @@ export function AdminDashboardPage() {
   const [editingProduct, setEditingProduct] = useState<DbProduct | null>(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     if (!authLoading && !session) {
@@ -154,59 +196,47 @@ export function AdminDashboardPage() {
   }
 
   return (
-    <main className="min-h-screen bg-brand-mist">
-      <header className="border-b border-neutral-200 bg-white">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-          <div>
-            <p className="text-sm font-black uppercase tracking-[0.12em] text-brand-leaf">
-              Admin Dashboard
-            </p>
-            <h1 className="mt-1 text-2xl font-black text-brand-ink">TB Maju Bersama</h1>
-            <p className="mt-1 text-sm text-neutral-600">{user?.email}</p>
+    <main className="min-h-screen bg-[#f4f6f3]">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-brand-ink text-white shadow-sm">
+        <div className="mx-auto flex w-full max-w-[1500px] items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-yellow text-brand-ink">
+              <Store size={22} aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-black uppercase tracking-[0.14em] text-brand-yellow">
+                Admin Dashboard
+              </p>
+              <h1 className="truncate text-lg font-black sm:text-xl">TB Maju Bersama</h1>
+              <p className="hidden truncate text-xs text-white/65 sm:block">{user?.email}</p>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="#admin-gallery"
-              className="inline-flex min-h-12 items-center justify-center rounded-md border border-brand-green bg-white px-5 py-3 text-sm font-extrabold text-brand-green transition hover:bg-brand-mist"
-            >
-              Kelola Galeri
-            </a>
-            <a
-              href="#admin-testimonials"
-              className="inline-flex min-h-12 items-center justify-center rounded-md border border-brand-green bg-white px-5 py-3 text-sm font-extrabold text-brand-green transition hover:bg-brand-mist"
-            >
-              Kelola Testimoni
-            </a>
-            <a
-              href="#admin-brands"
-              className="inline-flex min-h-12 items-center justify-center rounded-md border border-brand-green bg-white px-5 py-3 text-sm font-extrabold text-brand-green transition hover:bg-brand-mist"
-            >
-              Kelola Brand
-            </a>
-            <CtaButton href="/" variant="secondary">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <CtaButton href="/" variant="secondary" className="min-h-10 px-3 py-2 sm:px-4">
               Lihat Website
             </CtaButton>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-green px-5 py-3 text-sm font-extrabold text-white transition hover:bg-brand-leaf"
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-white/20 px-3 py-2 text-sm font-extrabold text-white transition hover:bg-white/10 sm:px-4"
             >
-              <LogOut size={18} aria-hidden="true" />
-              Logout
+              <LogOut size={17} aria-hidden="true" />
+              <span className="hidden sm:inline">Keluar</span>
             </button>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto grid w-full max-w-[1500px] gap-8 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_15rem] lg:px-8 lg:py-8">
+        <div className="min-w-0">
         {message ? (
-          <div className="mb-6 rounded-md border border-neutral-200 bg-white p-4 text-sm font-bold text-brand-ink">
+          <div className="mb-6 rounded-xl border border-brand-green/15 bg-white p-4 text-sm font-bold text-brand-ink shadow-sm" role="status">
             {message}
           </div>
         ) : null}
 
         {error ? (
-          <div className="mb-6 rounded-md border border-red-200 bg-red-50 p-4 text-sm font-bold text-red-700">
+          <div className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-bold text-red-700" role="alert">
             {error}
           </div>
         ) : null}
@@ -214,7 +244,7 @@ export function AdminDashboardPage() {
         <AdminStats stats={stats} loading={loading} error={error} />
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <section className="rounded-md border border-neutral-200 bg-white p-5 shadow-sm">
+          <section id="admin-categories" className="scroll-mt-24 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm sm:p-6">
             <h2 className="flex items-center gap-2 text-xl font-black text-brand-ink">
               <Plus size={20} aria-hidden="true" />
               {editingCategory ? "Edit Kategori" : "Tambah Kategori"}
@@ -257,7 +287,7 @@ export function AdminDashboardPage() {
             </AdminTable>
           </section>
 
-          <section className="rounded-md border border-neutral-200 bg-white p-5 shadow-sm">
+          <section id="admin-products" className="scroll-mt-24 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm sm:p-6">
             <h2 className="flex items-center gap-2 text-xl font-black text-brand-ink">
               <Package size={20} aria-hidden="true" />
               {editingProduct ? "Edit Produk" : "Tambah Produk"}
@@ -379,8 +409,92 @@ export function AdminDashboardPage() {
         <AdminGallerySection />
         <AdminTestimonialsSection />
         <AdminBrandsSection />
+        </div>
+
+        <aside className="hidden lg:block" aria-label="Navigasi panel admin">
+          <div className="sticky top-28 rounded-2xl border border-neutral-200 bg-white p-3 shadow-sm">
+            <p className="px-3 pb-3 pt-2 text-xs font-black uppercase tracking-[0.12em] text-neutral-500">
+              Navigasi cepat
+            </p>
+            <AdminNavigationLinks />
+            <div className="mt-4 rounded-xl bg-brand-mist p-4">
+              <p className="text-sm font-black text-brand-ink">Butuh melihat hasil?</p>
+              <p className="mt-1 text-xs leading-5 text-neutral-600">
+                Buka katalog publik untuk memastikan perubahan tampil dengan benar.
+              </p>
+              <a href="/" className="mt-3 inline-flex items-center gap-2 text-sm font-black text-brand-green hover:text-brand-leaf">
+                Buka website
+                <PanelRightOpen size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </aside>
       </div>
+
+      <button
+        type="button"
+        onClick={() => setMobileMenuOpen(true)}
+        aria-expanded={mobileMenuOpen}
+        aria-controls="admin-mobile-navigation"
+        className="fixed bottom-5 right-5 z-40 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-green px-5 py-3 text-sm font-black text-white shadow-xl transition hover:bg-brand-leaf lg:hidden"
+      >
+        <Menu size={19} aria-hidden="true" />
+        Menu admin
+      </button>
+
+      {mobileMenuOpen ? (
+        <>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="Tutup menu admin"
+            className="fixed inset-0 z-40 bg-brand-ink/40 backdrop-blur-[2px] lg:hidden"
+          />
+          <aside
+            id="admin-mobile-navigation"
+            aria-label="Navigasi panel admin"
+            className="fixed inset-y-0 right-0 z-50 flex w-[min(88vw,21rem)] flex-col border-l border-neutral-200 bg-white p-5 shadow-2xl lg:hidden"
+          >
+            <div className="mb-6 flex items-center justify-between">
+              <div>
+                <p className="text-xs font-black uppercase tracking-[0.12em] text-brand-leaf">Panel</p>
+                <h2 className="mt-1 text-xl font-black text-brand-ink">Menu admin</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Tutup menu"
+                className="grid h-10 w-10 place-items-center rounded-xl border border-neutral-200 text-brand-ink hover:bg-brand-mist"
+              >
+                <X size={19} aria-hidden="true" />
+              </button>
+            </div>
+            <AdminNavigationLinks onNavigate={() => setMobileMenuOpen(false)} />
+            <a href="/" className="mt-auto rounded-xl bg-brand-green px-4 py-3 text-center text-sm font-black text-white hover:bg-brand-leaf">
+              Lihat Website
+            </a>
+          </aside>
+        </>
+      ) : null}
     </main>
+  );
+}
+
+function AdminNavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <nav className="space-y-1" aria-label="Bagian dashboard">
+      {adminNavigation.map(({ id, label, icon: Icon }) => (
+        <a
+          key={id}
+          href={`#${id}`}
+          onClick={onNavigate}
+          className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-bold text-neutral-700 transition hover:bg-brand-mist hover:text-brand-green focus-visible:bg-brand-mist"
+        >
+          <Icon size={18} className="shrink-0 text-brand-green" aria-hidden="true" />
+          {label}
+        </a>
+      ))}
+    </nav>
   );
 }
 

@@ -43,7 +43,7 @@ const statCards = [
 export function AdminStats({ stats, loading, error }: AdminStatsProps) {
   if (error) {
     return (
-      <section className="rounded-md border border-red-200 bg-red-50 p-5">
+      <section id="admin-overview" className="scroll-mt-24 rounded-2xl border border-red-200 bg-red-50 p-5">
         <p className="font-black text-red-800">Statistik belum bisa dimuat.</p>
         <p className="mt-2 text-sm leading-6 text-red-700">{error}</p>
       </section>
@@ -51,7 +51,7 @@ export function AdminStats({ stats, loading, error }: AdminStatsProps) {
   }
 
   return (
-    <section className="space-y-6">
+    <section id="admin-overview" className="scroll-mt-24 space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {statCards.map((card) => {
           const Icon = card.icon;
